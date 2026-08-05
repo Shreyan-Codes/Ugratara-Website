@@ -1,0 +1,584 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   UGRATARA INFRASTRUCTURE — DESIGN SYSTEM
+   Tokens are the single source of truth. Components never hard-code hex values.
+   Full rationale: docs/DESIGN-SYSTEM.md
+   ========================================================================== */
+
+@theme {
+  /* --- Himalayan Daylight -------------------------------------------------
+     Sunlit civic concrete, kiln-fired masonry and survey paint. The legacy
+     token names remain for compatibility while semantic surface tokens make
+     the light/dark intent explicit. */
+  --color-daylight: #fff9ed;
+  --color-limestone: #f0e1c5;
+  --color-saffron: #f4b41a;
+  --color-kiln: #b64028;
+  --color-ink: #203033;
+  --color-graphite: #293d3f;
+  --color-steel: #45585a;
+  --color-iron: #d8c5a5;
+  --color-concrete: #68706a;
+  --color-mist: #b8ad9c;
+  --color-bone: #fff9ed;
+  --color-bone-dim: #f6ecd9;
+  --color-navy: #17364c;
+
+  /* --- Accent -------------------------------------------------------------
+     Kiln red carries links and focus. Saffron is reserved for decisive areas
+     such as project actions, the statistics band and the survey datum. */
+  --color-copper: #b64028;
+  --color-copper-soft: #f4b41a;
+  --color-copper-dim: #8d2e1e;
+
+  /* --- Semantic ----------------------------------------------------------- */
+  --color-success: #3f7d58;
+  --color-danger: #b4432c;
+
+  /* --- Typography ---------------------------------------------------------- */
+  --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", monospace;
+
+  /* --- Motion -------------------------------------------------------------- */
+  --ease-architect: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-precise: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --- Layout -------------------------------------------------------------- */
+  --spacing-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --breakpoint-3xl: 1800px;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: color-mix(in oklab, var(--color-iron) 100%, transparent);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Sticky header offset for in-page anchors. */
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    background-color: var(--color-daylight);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, high-contrast focus for every interactive element. WCAG 2.2 AA. */
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+
+  /* Respect the OS-level motion preference — no exceptions. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   COMPONENT PRIMITIVES
+   ========================================================================== */
+
+@layer components {
+  /* --- Layout shell -------------------------------------------------------- */
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .shell-wide {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+
+  .section-tight {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  /* --- Editorial type scale ------------------------------------------------ */
+  .display-2xl {
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 8.2vw, 7.6rem);
+    line-height: 0.88;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.018em;
+    font-weight: 600;
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+    font-weight: 600;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+    line-height: 1.6;
+    color: color-mix(in oklab, currentColor 76%, transparent);
+  }
+
+  .prose-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: color-mix(in oklab, currentColor 72%, transparent);
+  }
+
+  /* --- Eyebrow / label ----------------------------------------------------- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-kiln);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .eyebrow-plain::before {
+    content: none;
+  }
+
+  /* Technical index numbering used across service and value grids. */
+  .index-num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--color-concrete);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Rules --------------------------------------------------------------- */
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: var(--color-iron);
+  }
+
+  .rule-light {
+    height: 1px;
+    width: 100%;
+    background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+  }
+
+  /* Legacy dark surface utilities still appear in the long-form templates.
+     Keep their inherited text legible while those pages use the new palette. */
+  .bg-ink,
+  .bg-graphite {
+    color: var(--color-bone);
+  }
+
+  /* --- Semantic surfaces --------------------------------------------------- */
+  .surface-daylight,
+  .surface-paper {
+    background: var(--color-daylight);
+    color: var(--color-ink);
+  }
+
+  .surface-limestone {
+    background: var(--color-limestone);
+    color: var(--color-ink);
+  }
+
+  .surface-saffron {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+
+  .surface-dark {
+    background: var(--color-ink);
+    color: var(--color-daylight);
+  }
+
+  .surface-daylight .prose-body,
+  .surface-limestone .prose-body,
+  .surface-saffron .prose-body,
+  .surface-paper .prose-body {
+    color: color-mix(in oklab, var(--color-ink) 74%, transparent);
+  }
+
+  .surface-daylight .lead,
+  .surface-limestone .lead,
+  .surface-saffron .lead,
+  .surface-paper .lead {
+    color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+  }
+
+  .surface-daylight .index-num,
+  .surface-limestone .index-num,
+  .surface-saffron .index-num,
+  .surface-paper .index-num {
+    color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  }
+
+  .surface-dark .lead,
+  .surface-dark .prose-body {
+    color: color-mix(in oklab, var(--color-daylight) 76%, transparent);
+  }
+
+  .surface-dark .eyebrow {
+    color: var(--color-saffron);
+  }
+
+  /* Warm surface helpers for components whose original utilities assumed a
+     dark canvas. Explicit semantic classes keep those overrides contained. */
+  .surface-daylight [class*="text-bone"],
+  .surface-limestone [class*="text-bone"] {
+    color: var(--color-ink);
+  }
+
+  .surface-daylight [class*="text-mist"],
+  .surface-limestone [class*="text-mist"],
+  .surface-daylight [class*="text-concrete"],
+  .surface-limestone [class*="text-concrete"] {
+    color: var(--color-concrete);
+  }
+
+  .surface-daylight [class*="border-iron"],
+  .surface-limestone [class*="border-iron"],
+  .surface-saffron [class*="border-iron"] {
+    border-color: var(--color-iron);
+  }
+
+  /* Nested photography overlays opt back into the dark contrast context even
+     when the containing editorial section is light. */
+  .on-dark {
+    color: var(--color-daylight);
+  }
+
+  .on-dark .lead,
+  .on-dark .prose-body {
+    color: color-mix(in oklab, var(--color-daylight) 82%, transparent);
+  }
+
+  .on-dark [class*="text-bone"] {
+    color: var(--color-daylight);
+  }
+
+  .on-dark [class*="text-mist"],
+  .on-dark [class*="text-concrete"] {
+    color: var(--color-mist);
+  }
+
+  /* --- Link treatments ----------------------------------------------------- */
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 500;
+  }
+
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-architect);
+  }
+
+  .link-line:hover::after,
+  .link-line:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* --- Hairline grid used behind hero and stat bands ----------------------- */
+  .grid-lines {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-ink) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-ink) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 88px 88px;
+  }
+
+  .surface-dark .grid-lines,
+  .grid-lines-dark {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-daylight) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-daylight) 7%, transparent) 1px,
+        transparent 1px
+      );
+  }
+
+  /* --- Print: case studies -------------------------------------------------- */
+  .print-only {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   LEGACY TEMPLATE SURFACE MIGRATION
+
+   Long-form templates created before the Daylight refresh still use bg-ink /
+   bg-graphite as structural surface names. Direct page sections are remapped
+   here; nested image overlays and cards keep their explicit dark treatment.
+   This lives outside cascade layers so it can safely override Tailwind utility
+   backgrounds without resorting to !important.
+   ========================================================================== */
+
+main > section.bg-ink:not(.surface-dark),
+main > section.bg-graphite:not(.surface-dark) {
+  color: var(--color-ink);
+  border-color: var(--color-iron);
+}
+
+main > section.bg-ink:not(.surface-dark) {
+  background-color: var(--color-daylight);
+}
+
+main > section.bg-graphite:not(.surface-dark) {
+  background-color: var(--color-limestone);
+}
+
+:is(
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is(.lead, .prose-body) {
+  color: color-mix(in oklab, var(--color-ink) 76%, transparent);
+}
+
+:is(
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) [class*="text-bone"] {
+  color: var(--color-ink);
+}
+
+:is(
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is([class*="text-mist"], [class*="text-concrete"]) {
+  color: var(--color-concrete);
+}
+
+:is(
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) [class*="text-copper-soft"] {
+  color: var(--color-kiln);
+}
+
+/* Dark islands inside light editorial sections: project imagery, capability
+   cells and other deliberate high-contrast moments. */
+:is(
+    .surface-daylight,
+    .surface-limestone,
+    .surface-paper,
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is(.bg-ink, .bg-graphite) {
+  color: var(--color-daylight);
+}
+
+:is(
+    .surface-daylight,
+    .surface-limestone,
+    .surface-paper,
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is(.bg-ink, .bg-graphite) :is(.lead, .prose-body) {
+  color: color-mix(in oklab, var(--color-daylight) 76%, transparent);
+}
+
+:is(
+    .surface-daylight,
+    .surface-limestone,
+    .surface-paper,
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is(.bg-ink, .bg-graphite) [class*="text-bone"] {
+  color: var(--color-daylight);
+}
+
+:is(
+    .surface-daylight,
+    .surface-limestone,
+    .surface-paper,
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is(.bg-ink, .bg-graphite) [class*="text-copper-soft"] {
+  color: var(--color-saffron);
+}
+
+:is(
+    .surface-daylight,
+    .surface-limestone,
+    .surface-paper,
+    main > section.bg-ink:not(.surface-dark),
+    main > section.bg-graphite:not(.surface-dark)
+  ) :is(.bg-copper, .bg-kiln)[class*="text-bone"] {
+  color: var(--color-daylight);
+}
+
+/* ==========================================================================
+   MOTION KEYFRAMES (used by non-JS reveals and the scroll cue)
+   ========================================================================== */
+
+@keyframes ug-scroll-cue {
+  0% {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes ug-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   PRINT — project case studies must print cleanly on A4
+   ========================================================================== */
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  header[data-site-header],
+  footer[data-site-footer],
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .section,
+  .section-tight {
+    padding-block: 1.25rem;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    color: #000 !important;
+  }
+
+  figure,
+  img,
+  table {
+    break-inside: avoid;
+  }
+}
