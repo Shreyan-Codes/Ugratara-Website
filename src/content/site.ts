@@ -40,6 +40,26 @@ export const site = {
   ],
   /** Toggle the visible "sample content" tags once real records are entered. */
   showPlaceholderTags: true,
+  /**
+   * Gates every structured-data field that asserts a physical location or a
+   * contact route — address, telephone, geo, opening hours, social profiles.
+   *
+   * Keep this `false` until the head-office address, phone numbers and social
+   * profile URLs above are the verified real ones. Publishing placeholder NAP
+   * (name/address/phone) data creates a conflicting business record that
+   * suppresses local ranking, and search engines and directories cache it long
+   * after the site is corrected. Flip to `true` in the same commit that lands
+   * the verified details, and see docs/SEO.md.
+   */
+  verifiedContactDetails: false,
+  /**
+   * Search Console / Bing verification tokens. Leave empty when verification is
+   * done by DNS record, which is the more durable method.
+   */
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+    bing: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
+  },
 } as const;
 
 export const messaging = {

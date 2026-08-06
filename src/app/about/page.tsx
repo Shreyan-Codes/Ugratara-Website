@@ -22,7 +22,8 @@ import {
 } from "@/content/site";
 import { team } from "@/content/team";
 import { AnalyticsEvent } from "@/lib/analytics";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { brandKeywords, keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -30,11 +31,12 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Ugratara Infrastructure | Construction Company in Nepal",
+  absoluteTitle: true,
   description:
-    "Ugratara Infrastructure — company overview, mission, values, timeline, organisation structure, certifications and governance. A construction and infrastructure contractor operating across Nepal.",
+    "Company overview, mission, values, timeline, organisation structure, certifications and governance of Ugratara Infrastructure, a construction company in Nepal.",
   path: "/about",
-  keywords: ["about Ugratara Infrastructure", "construction company Nepal profile"],
+  keywords: [...keywordClusters.about, ...brandKeywords],
 });
 
 const statusLabel: Record<string, string> = {
@@ -46,7 +48,18 @@ const statusLabel: Record<string, string> = {
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/about",
+            type: "AboutPage",
+            name: "About Ugratara Infrastructure",
+            description:
+              "Company overview, mission, values, timeline, organisation structure, certifications and governance of Ugratara Infrastructure, a construction company in Nepal.",
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="About us"

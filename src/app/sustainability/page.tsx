@@ -14,7 +14,8 @@ import {
   sustainabilityNote,
   sustainabilityPillars,
 } from "@/content/commitments";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -22,17 +23,27 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Sustainability",
+  title: "Sustainable Construction & Environment",
   description:
-    "Environmental responsibility, social impact, ethical procurement, local employment, resource efficiency and climate resilience in Ugratara Infrastructure's construction operations.",
+    "Environmental controls, resource efficiency, ethical procurement, local employment and climate resilience across Ugratara Infrastructure's construction sites.",
   path: "/sustainability",
-  keywords: ["sustainable construction Nepal", "environmental management contractor"],
+  keywords: keywordClusters.sustainability,
 });
 
 export default function SustainabilityPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/sustainability",
+            name: "Sustainable Construction & Environment",
+            description:
+              "Environmental controls, resource efficiency, ethical procurement, local employment and climate resilience across Ugratara Infrastructure's construction sites.",
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="Sustainability"

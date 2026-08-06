@@ -200,7 +200,7 @@ export const insights: Insight[] = [
     },
     isPlaceholder: true,
     seo: {
-      title: "Hydropower civil works package reaches headworks milestone",
+      title: "Hydropower package reaches headworks milestone",
       description:
         "Diversion weir and intake structures complete on a run-of-river hydropower civil works package in Gandaki Province.",
     },

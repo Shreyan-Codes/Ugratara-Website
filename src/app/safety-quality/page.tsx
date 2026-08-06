@@ -15,7 +15,8 @@ import {
 } from "@/content/commitments";
 import { certifications, downloads } from "@/content/site";
 import { AnalyticsEvent } from "@/lib/analytics";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -25,9 +26,9 @@ const breadcrumbs = [
 export const metadata: Metadata = pageMetadata({
   title: "Safety, Quality & Environment",
   description:
-    "HSE policy, quality assurance and control, environmental management, workforce training, site audits, incident reporting and compliance at Ugratara Infrastructure.",
+    "HSE policy, quality assurance, inspection and test plans, environmental management, training, audits and incident reporting on Ugratara Infrastructure sites.",
   path: "/safety-quality",
-  keywords: ["construction safety Nepal", "HSE policy contractor", "quality assurance construction"],
+  keywords: keywordClusters.safety,
 });
 
 const policyDownloads = downloads.filter((d) =>
@@ -37,7 +38,17 @@ const policyDownloads = downloads.filter((d) =>
 export default function SafetyQualityPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/safety-quality",
+            name: "Safety, Quality & Environment",
+            description:
+              "HSE policy, quality assurance, inspection and test plans, environmental management, training, audits and incident reporting on Ugratara Infrastructure sites.",
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="Safety, quality & environment"

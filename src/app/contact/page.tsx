@@ -7,7 +7,8 @@ import { Icon } from "@/components/ui/Icon";
 import { JsonLd, PlaceholderTag, SectionHeading } from "@/components/ui/Primitives";
 import { EmailLink, PhoneLink } from "@/components/ui/TrackedLink";
 import { offices, site } from "@/content/site";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { brandKeywords, keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, officeSchemas, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -15,11 +16,11 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact & Project Enquiries",
+  title: "Contact & Project Enquiries in Nepal",
   description:
-    "Discuss a construction or infrastructure project, contact Ugratara Infrastructure, or register as a supplier.",
+    "Contact Ugratara Infrastructure to discuss a construction or infrastructure project in Nepal, request a quotation for tender, or register as a supplier.",
   path: "/contact",
-  keywords: ["contact construction company Nepal", "project inquiry Nepal", "contractor supplier registration"],
+  keywords: [...keywordClusters.contact, ...brandKeywords],
 });
 
 const channels = [
@@ -47,9 +48,24 @@ const channels = [
 ];
 
 export default function ContactPage() {
+  const schemas: object[] = [
+    breadcrumbSchema(breadcrumbs),
+    webPageSchema({
+      path: "/contact",
+      type: "ContactPage",
+      name: "Contact & Project Enquiries in Nepal",
+      description:
+        "Contact Ugratara Infrastructure to discuss a construction or infrastructure project in Nepal, request a quotation for tender, or register as a supplier.",
+    }),
+  ];
+
+  // Per-office location nodes are the signal that resolves a regional query to
+  // the office serving it — withheld until the addresses are verified.
+  if (site.verifiedContactDetails) schemas.push(...officeSchemas());
+
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={schemas} />
 
       <PageHero
         eyebrow="Contact"

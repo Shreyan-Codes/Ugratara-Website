@@ -20,7 +20,7 @@ import { PrintButton } from "@/components/projects/PrintButton";
 import { getProject, getRelatedProjects, projects, statusLabels } from "@/content/projects";
 import { sectorLabel } from "@/content/sectors";
 import { servicesBySlug } from "@/content/services";
-import { breadcrumbSchema, pageMetadata, projectSchema } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, projectSchema, webPageSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -61,14 +61,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const schemas: object[] = [breadcrumbSchema(breadcrumbs)];
+  // Sample records are noindex, so there is nothing for the extra nodes to
+  // describe — they are emitted only once a case study is real.
   if (!project.isPlaceholder) {
     schemas.push(
+      webPageSchema({
+        path: `/projects/${project.slug}`,
+        name: project.seo.title,
+        description: project.seo.description,
+      }),
       projectSchema({
         name: project.title,
         description: project.seo.description,
         path: `/projects/${project.slug}`,
         year: project.year,
         location: project.location,
+        sector: project.sector,
+        keywords: [
+          project.title,
+          `${project.sector} construction Nepal`,
+          `construction project ${project.location}`,
+          ...projectServices.map((service) => service.title),
+        ],
       }),
     );
   }

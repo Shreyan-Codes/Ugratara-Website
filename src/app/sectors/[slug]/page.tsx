@@ -12,7 +12,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getSector, sectors } from "@/content/sectors";
 import { servicesBySlug } from "@/content/services";
 import { getProjectsBySector } from "@/content/projects";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, serviceSchema, webPageSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return sectors.map((sector) => ({ slug: sector.slug }));
@@ -54,7 +54,21 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: `/sectors/${sector.slug}`,
+            name: sector.seo.title,
+            description: sector.seo.description,
+          }),
+          serviceSchema({
+            name: `${sector.title} construction`,
+            description: sector.seo.description,
+            path: `/sectors/${sector.slug}`,
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="Sector"

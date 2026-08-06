@@ -16,7 +16,8 @@ import {
   insights,
   sortedInsights,
 } from "@/content/insights";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 const breadcrumbs = [
@@ -25,11 +26,11 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "News & Insights",
+  title: "Construction & Infrastructure News",
   description:
-    "Project updates, technical notes, safety practice, sustainability thinking and company news from Ugratara Infrastructure.",
+    "Project updates, technical notes, safety practice and sustainability thinking from Ugratara Infrastructure's construction teams in Nepal.",
   path: "/insights",
-  keywords: ["construction insights Nepal", "infrastructure project updates", "construction safety practice"],
+  keywords: keywordClusters.insights,
 });
 
 export default function InsightsPage() {
@@ -38,9 +39,36 @@ export default function InsightsPage() {
     ? sortedInsights.filter((insight) => insight.slug !== featuredInsight.slug)
     : sortedInsights;
 
+  // Sample articles stay out of the ItemList, matching the sitemap rule.
+  const verifiedInsights = sortedInsights.filter((insight) => !insight.isPlaceholder);
+
+  const schemas: object[] = [
+    breadcrumbSchema(breadcrumbs),
+    webPageSchema({
+      path: "/insights",
+      type: "CollectionPage",
+      name: "Construction & Infrastructure News",
+      description:
+        "Project updates, technical notes, safety practice and sustainability thinking from Ugratara Infrastructure's construction teams in Nepal.",
+    }),
+  ];
+
+  if (verifiedInsights.length > 0) {
+    schemas.push(
+      itemListSchema({
+        name: "Construction and infrastructure articles",
+        items: verifiedInsights.map((insight) => ({
+          name: insight.title,
+          href: `/insights/${insight.slug}`,
+          description: insight.excerpt,
+        })),
+      }),
+    );
+  }
+
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={schemas} />
 
       <PageHero
         eyebrow="News & insights"

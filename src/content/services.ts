@@ -81,7 +81,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["commercial", "residential", "government-public-infrastructure"],
     seo: {
-      title: "Building Construction Contractor | Commercial & Residential | Ugratara Infrastructure",
+      title: "Building Construction Company in Nepal",
       description:
         "Commercial, institutional and residential building construction in Nepal — substructure, RCC and steel frames, envelope, MEP coordination and fit-out handover.",
       keywords: [
@@ -168,7 +168,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["transportation", "government-public-infrastructure", "urban-development"],
     seo: {
-      title: "Road Construction Company | Highways & Corridor Works | Ugratara Infrastructure",
+      title: "Road & Highway Construction Company in Nepal",
       description:
         "Road and highway construction in Nepal — earthworks, pavement layers, drainage, slope protection and traffic-managed delivery on live corridors.",
       keywords: [
@@ -254,7 +254,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["transportation", "government-public-infrastructure"],
     seo: {
-      title: "Bridge Construction Contractor | Civil Structures | Ugratara Infrastructure",
+      title: "Bridge Construction Company in Nepal",
       description:
         "Bridge construction in Nepal — well and pile foundations, cofferdams, RCC and steel composite superstructures, retaining and river-training structures.",
       keywords: [
@@ -340,7 +340,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["energy", "government-public-infrastructure"],
     seo: {
-      title: "Hydropower Construction Company | Energy Infrastructure | Ugratara Infrastructure",
+      title: "Hydropower Construction Company in Nepal",
       description:
         "Hydropower and energy civil works in Nepal — headworks, waterways, powerhouse structures, substation civils and transmission foundations.",
       keywords: [
@@ -427,7 +427,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["industrial", "commercial"],
     seo: {
-      title: "Industrial Construction Contractor | Plants & Warehousing | Ugratara Infrastructure",
+      title: "Industrial Construction Contractor in Nepal",
       description:
         "Industrial construction in Nepal — machine foundations, pre-engineered buildings, industrial flooring, crane gantries and process civil works.",
       keywords: [
@@ -514,7 +514,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["commercial", "transportation", "energy", "industrial"],
     seo: {
-      title: "Engineering & Project Management | EPC Contractor | Ugratara Infrastructure",
+      title: "EPC Contractor & Engineering Coordination",
       description:
         "Engineering coordination and project management — design review, temporary works, constructability, programme and cost control for infrastructure projects in Nepal.",
       keywords: [
@@ -603,7 +603,7 @@ export const services: Service[] = [
       "government-public-infrastructure",
     ],
     seo: {
-      title: "Water & Urban Infrastructure Contractor | Ugratara Infrastructure",
+      title: "Water & Urban Infrastructure in Nepal",
       description:
         "Water supply, sewerage, drainage, treatment plant civils and public realm construction in Nepal, delivered inside live urban environments.",
       keywords: [
@@ -688,7 +688,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["industrial", "energy", "commercial"],
     seo: {
-      title: "Construction Procurement Services | Ugratara Infrastructure",
+      title: "Construction Procurement Services in Nepal",
       description:
         "Construction procurement — supplier prequalification, long-lead expediting, material approval and traceability, import and site logistics control.",
       keywords: ["construction procurement Nepal", "EPC procurement", "material logistics construction"],
@@ -769,7 +769,7 @@ export const services: Service[] = [
     },
     relatedSectors: ["commercial", "government-public-infrastructure", "urban-development"],
     seo: {
-      title: "Construction Project Management | Ugratara Infrastructure",
+      title: "Construction Project Management in Nepal",
       description:
         "Construction project management — baseline programme, cost control, earned-value reporting, interface coordination and structured handover.",
       keywords: [
@@ -858,7 +858,7 @@ export const services: Service[] = [
       "water-environmental-infrastructure",
     ],
     seo: {
-      title: "Maintenance & Rehabilitation Contractor | Ugratara Infrastructure",
+      title: "Structural Repair & Rehabilitation in Nepal",
       description:
         "Structural repair and asset rehabilitation — condition assessment, concrete repair, bearing replacement, pavement renewal and seismic retrofit.",
       keywords: [

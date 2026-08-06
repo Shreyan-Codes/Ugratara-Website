@@ -44,7 +44,7 @@ export const sectors: Sector[] = [
       variant: "tower",
     },
     seo: {
-      title: "Commercial Construction Sector | Ugratara Infrastructure",
+      title: "Commercial Construction in Nepal",
       description:
         "Commercial construction — offices, retail and hospitality buildings delivered with programme certainty, facade tolerance control and phased fit-out handover.",
     },
@@ -87,7 +87,7 @@ export const sectors: Sector[] = [
       variant: "urban",
     },
     seo: {
-      title: "Residential Construction Sector | Ugratara Infrastructure",
+      title: "Residential Construction in Nepal",
       description:
         "Residential construction — apartment and housing developments with benchmark-unit quality control, waterproofing discipline and phased handover.",
     },
@@ -134,7 +134,7 @@ export const sectors: Sector[] = [
       variant: "highway",
     },
     seo: {
-      title: "Transportation Infrastructure Sector | Ugratara Infrastructure",
+      title: "Transportation Infrastructure in Nepal",
       description:
         "Transportation infrastructure — highways, hill roads, bridges and access works delivered under live traffic with slope and drainage control.",
     },
@@ -177,7 +177,7 @@ export const sectors: Sector[] = [
       variant: "hydro",
     },
     seo: {
-      title: "Energy Infrastructure Sector | Ugratara Infrastructure",
+      title: "Energy Infrastructure Construction in Nepal",
       description:
         "Energy sector construction — hydropower civil works, substation civils and transmission foundations delivered in remote terrain.",
     },
@@ -220,7 +220,7 @@ export const sectors: Sector[] = [
       variant: "industrial",
     },
     seo: {
-      title: "Industrial Construction Sector | Ugratara Infrastructure",
+      title: "Industrial Construction in Nepal",
       description:
         "Industrial sector construction — plants, warehousing and process facilities built to equipment tolerance with phased zone handover.",
     },
@@ -268,7 +268,7 @@ export const sectors: Sector[] = [
       variant: "survey",
     },
     seo: {
-      title: "Government & Public Infrastructure Sector | Ugratara Infrastructure",
+      title: "Government & Public Infrastructure in Nepal",
       description:
         "Public-sector infrastructure delivery — auditable records, procurement compliance, community interface and structured handover to asset owners.",
     },
@@ -315,7 +315,7 @@ export const sectors: Sector[] = [
       variant: "urban",
     },
     seo: {
-      title: "Water & Environmental Infrastructure Sector | Ugratara Infrastructure",
+      title: "Water & Environmental Infrastructure in Nepal",
       description:
         "Water and environmental infrastructure — supply networks, sewerage, drainage, treatment plant civils and flood protection works.",
     },
@@ -363,7 +363,7 @@ export const sectors: Sector[] = [
       variant: "urban",
     },
     seo: {
-      title: "Urban Development Sector | Ugratara Infrastructure",
+      title: "Urban Development Projects in Nepal",
       description:
         "Urban development — land development, integrated street and utility packages, and public realm construction delivered around live communities.",
     },

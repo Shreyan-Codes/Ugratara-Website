@@ -7,7 +7,8 @@ import { Icon } from "@/components/ui/Icon";
 import { JsonLd, SectionHeading } from "@/components/ui/Primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { services } from "@/content/services";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -15,15 +16,11 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
+  title: "Construction & Engineering Services in Nepal",
   description:
-    "Construction and engineering services in Nepal — building construction, roads and highways, bridges, hydropower, industrial construction, water and urban infrastructure, engineering coordination, procurement, project management and rehabilitation.",
+    "Construction and engineering services in Nepal — buildings, roads, bridges, hydropower, industrial and water infrastructure, EPC and project management.",
   path: "/services",
-  keywords: [
-    "construction services Nepal",
-    "civil engineering contractor Nepal",
-    "EPC contractor Nepal",
-  ],
+  keywords: keywordClusters.services,
 });
 
 const groups = [
@@ -56,7 +53,26 @@ const groups = [
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/services",
+            type: "CollectionPage",
+            name: "Construction & Engineering Services in Nepal",
+            description:
+              "The ten construction, infrastructure and engineering services Ugratara Infrastructure delivers across Nepal.",
+          }),
+          itemListSchema({
+            name: "Construction and engineering services",
+            items: services.map((service) => ({
+              name: service.title,
+              href: `/services/${service.slug}`,
+              description: service.short,
+            })),
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="Capabilities"

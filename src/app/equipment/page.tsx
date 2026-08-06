@@ -8,7 +8,8 @@ import { MaskReveal, Reveal, RevealGroup, RevealItem } from "@/components/motion
 import { EquipmentDirectory } from "@/components/equipment/EquipmentDirectory";
 import { equipment, softwareCapabilities, workforceCapability } from "@/content/company-data";
 import { offices } from "@/content/site";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -16,17 +17,27 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Equipment & Capabilities",
+  title: "Construction Equipment & Plant Fleet",
   description:
-    "Plant fleet, engineering software, survey and laboratory capability, workforce expertise and supply-chain capacity at Ugratara Infrastructure.",
+    "Plant fleet, survey and laboratory capability, engineering software and workforce disciplines behind Ugratara Infrastructure's construction work in Nepal.",
   path: "/equipment",
-  keywords: ["construction equipment Nepal", "plant fleet contractor", "construction capability"],
+  keywords: keywordClusters.equipment,
 });
 
 export default function EquipmentPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/equipment",
+            name: "Construction Equipment & Plant Fleet",
+            description:
+              "Plant fleet, survey and laboratory capability, engineering software and workforce disciplines behind Ugratara Infrastructure's construction work in Nepal.",
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="Capabilities"

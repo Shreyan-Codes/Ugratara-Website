@@ -165,12 +165,37 @@ export function Breadcrumbs({
 // Structured data
 // ---------------------------------------------------------------------------
 
+/**
+ * Emits structured data as a single `@graph` when given more than one node.
+ *
+ * A graph is what lets the nodes reference each other by `@id` — the page node
+ * points at the breadcrumb, the breadcrumb sits inside the site, the site is
+ * published by the organisation. Parsed as loose sibling objects, each node is
+ * an unconnected assertion and none of the page's authority accrues to the
+ * brand entity.
+ */
 export function JsonLd({ data }: { data: object | object[] }) {
+  const nodes = (Array.isArray(data) ? data : [data]).filter(Boolean) as Record<
+    string,
+    unknown
+  >[];
+  if (nodes.length === 0) return null;
+
+  const payload =
+    nodes.length === 1
+      ? nodes[0]
+      : {
+          "@context": "https://schema.org",
+          "@graph": nodes.map(({ "@context": _context, ...node }) => node),
+        };
+
   return (
     <script
       type="application/ld+json"
       // Content is generated from typed, server-owned data — never user input.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // `<` is still escaped so a stray "</script>" in copy cannot terminate
+      // the block early and silently invalidate the whole graph.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(payload).replace(/</g, "\\u003c") }}
     />
   );
 }

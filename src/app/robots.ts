@@ -7,8 +7,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Confirmation pages carry no standalone value and would dilute results.
-        disallow: ["/api/", "/thank-you"],
+        // Route handlers only — nothing here has a rendered representation.
+        //
+        // `/thank-you` is deliberately NOT disallowed. It carries `noindex` in
+        // its metadata, and a crawler blocked by robots.txt can never read that
+        // directive: the URL then stays eligible for a bare, snippet-less
+        // listing. Allowing the crawl is what actually removes it from results.
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,

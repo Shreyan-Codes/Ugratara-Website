@@ -30,6 +30,7 @@ npm run start
 - `src/content` is the active data source. TypeScript interfaces in `src/content/types.ts` are the presentation contract.
 - `src/components` contains layout, section, form, motion, media and UI primitives.
 - `src/lib` contains validation, SEO, analytics, email, persistence, spam protection, rate limiting and locale helpers.
+- `src/content/seo.ts` holds the search layer — brand aliases, per-route keyword clusters, service areas and the homepage FAQ. See [docs/SEO.md](docs/SEO.md).
 - `next.config.ts` configures image hosts, redirects, caching and baseline security headers.
 - `cms/` holds the Sanity Studio schema (documents, objects and singletons). It is excluded from the site's TypeScript project and deployed separately — see [docs/CMS-MODELS.md](docs/CMS-MODELS.md).
 - Pages are Server Components unless browser interaction is required. Forms, filters, navigation, analytics consent and motion are Client Components.
@@ -61,7 +62,8 @@ Core colors are `#FFF9ED`, `#F0E1C5`, `#203033`, `#68706A`, `#F4B41A` and `#B640
 
 Do not launch until all of the following are complete:
 
-- Replace and verify every sample statistic, project, testimonial, team profile, vacancy, certification, office, client and policy claim.
+- Replace and verify every sample statistic, project, testimonial, team profile, vacancy, certification, office, client and policy claim. Until this is done the site cannot rank — see [docs/SEO.md](docs/SEO.md).
+- Set `site.verifiedContactDetails` to `true` once the address, phone numbers and social profiles are real. Location and contact structured data is withheld while it is `false`, so local search cannot resolve the business.
 - Supply licensed project photography and all linked PDF downloads.
 - Configure real email, durable submission storage and Upstash-backed distributed rate limiting.
 - Implement durable, malware-scanned file storage if uploads remain enabled.
@@ -74,6 +76,7 @@ Do not launch until all of the following are complete:
 ## Documentation
 
 - [Design system](docs/DESIGN-SYSTEM.md)
+- [SEO](docs/SEO.md)
 - [Content entry](docs/CONTENT-ENTRY.md)
 - [Placeholder replacement](docs/PLACEHOLDERS.md)
 - [CMS models and Sanity migration](docs/CMS-MODELS.md)

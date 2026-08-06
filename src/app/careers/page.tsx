@@ -17,7 +17,8 @@ import {
   equalOpportunityStatement,
   jobPostings,
 } from "@/content/careers";
-import { breadcrumbSchema, jobPostingSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, jobPostingSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 const breadcrumbs = [
@@ -26,11 +27,12 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Careers",
+  title: "Careers | Civil Engineering & Construction Jobs in Nepal",
+  absoluteTitle: true,
   description:
-    "Engineering, construction, commercial and HSEQ careers at Ugratara Infrastructure, including graduate opportunities, internships and project-site roles.",
+    "Civil engineering, construction, commercial and HSEQ careers at Ugratara Infrastructure in Nepal — current vacancies, graduate routes and internships.",
   path: "/careers",
-  keywords: ["civil engineering jobs Nepal", "construction careers Nepal", "engineering internship Nepal"],
+  keywords: keywordClusters.careers,
 });
 
 type CareersPageProps = {
@@ -60,7 +62,19 @@ export default async function CareersPage({ searchParams }: CareersPageProps) {
 
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(breadcrumbs), ...verifiedJobSchemas]} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/careers",
+            type: "CollectionPage",
+            name: "Careers — Civil Engineering & Construction Jobs in Nepal",
+            description:
+              "Civil engineering, construction, commercial and HSEQ careers at Ugratara Infrastructure in Nepal, including graduate routes and internships.",
+          }),
+          ...verifiedJobSchemas,
+        ]}
+      />
 
       <PageHero
         eyebrow="Careers"

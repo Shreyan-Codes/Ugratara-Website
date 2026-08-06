@@ -10,7 +10,8 @@ import {
   SectionHeading,
 } from "@/components/ui/Primitives";
 import { team } from "@/content/team";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, pageMetadata, personSchema, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -18,10 +19,11 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Leadership & Team",
+  title: "Leadership & Engineering Team",
   description:
-    "Meet the engineering, project delivery, HSEQ, commercial and supply-chain leaders responsible for Ugratara Infrastructure's work.",
+    "The engineering, project delivery, HSEQ, commercial and supply-chain leaders accountable for Ugratara Infrastructure's construction work in Nepal.",
   path: "/leadership",
+  keywords: keywordClusters.leadership,
 });
 
 const leadershipPrinciples = [
@@ -43,9 +45,34 @@ const leadershipPrinciples = [
 ];
 
 export default function LeadershipPage() {
+  const schemas: object[] = [
+    breadcrumbSchema(breadcrumbs),
+    webPageSchema({
+      path: "/leadership",
+      type: "CollectionPage",
+      name: "Leadership & Engineering Team",
+      description:
+        "The engineering, project delivery, HSEQ, commercial and supply-chain leaders accountable for Ugratara Infrastructure's construction work in Nepal.",
+    }),
+    // Person nodes are named-individual claims. Sample profiles must never be
+    // published as real people — they stay out until the records are verified.
+    ...team
+      .filter((member) => !member.isPlaceholder)
+      .map((member) =>
+        personSchema({
+          name: member.name,
+          role: member.role,
+          path: "/leadership",
+          description: member.bio[0],
+          qualifications: member.qualifications,
+          expertise: member.expertise,
+        }),
+      ),
+  ];
+
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={schemas} />
 
       <PageHero
         eyebrow="Leadership & team"

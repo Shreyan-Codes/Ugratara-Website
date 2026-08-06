@@ -91,7 +91,7 @@ export const projects: Project[] = [
     },
     isPlaceholder: true,
     seo: {
-      title: "Trishuli Corridor River Bridge — Case Study",
+      title: "Trishuli Corridor River Bridge",
       description:
         "A 180 m four-span river bridge delivered within a single low-flow window, replacing a seasonal causeway on a provincial road corridor.",
     },
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Kathmandu Commercial Tower — Case Study",
+      title: "Kathmandu Commercial Tower",
       description:
         "A 14-storey design-build commercial tower with three basements on a zero-setback inner-city plot, delivered on a seven-day floor cycle.",
     },
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Run-of-River Hydropower Civil Works — Case Study",
+      title: "Run-of-River Hydropower Civil Works",
       description:
         "Headworks, waterway and powerhouse civil works for a run-of-river hydropower scheme delivered from a fully self-sufficient remote site establishment.",
     },
@@ -315,7 +315,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "East–West Corridor Upgrading Section 4 — Case Study",
+      title: "East–West Corridor Upgrading Section 4",
       description:
         "21 km of highway widening and reconstruction delivered under continuous freight traffic, with cross-drainage replacement and urban section reconstruction.",
     },
@@ -387,7 +387,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Municipal Water Supply Scheme — Case Study",
+      title: "Municipal Water Supply Scheme",
       description:
         "Intake, treatment, storage and 46 km distribution network delivered through occupied streets with continuity of existing supply maintained.",
     },
@@ -459,7 +459,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Agro-Processing Facility — Case Study",
+      title: "Agro-Processing Facility",
       description:
         "A 14,000 m² processing and cold-storage facility with vendor-tolerance machine foundations and phased zone handover for early equipment installation.",
     },
@@ -531,7 +531,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "District Hospital Building — Case Study",
+      title: "District Hospital Building",
       description:
         "A five-storey hospital building delivered on a live campus with segregated access, clinical noise control and staged floor-by-floor commissioning.",
     },
@@ -608,7 +608,7 @@ export const projects: Project[] = [
     },
     isPlaceholder: true,
     seo: {
-      title: "Hill Road Slope Rehabilitation — Case Study",
+      title: "Hill Road Slope Rehabilitation",
       description:
         "Emergency access restoration and permanent slope stabilisation across 3.2 km of hill road after monsoon failure, reconnecting 14 settlements.",
     },
@@ -680,7 +680,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Residential Township Phase One — Case Study",
+      title: "Residential Township Phase One",
       description:
         "240 residential units across six blocks with balanced earthworks, permanent-first site infrastructure and benchmark-unit quality control.",
     },
@@ -752,7 +752,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Urban Street & Drainage Upgrade — Case Study",
+      title: "Urban Street & Drainage Upgrade",
       description:
         "6.5 km of city street reconstruction with covered drainage, coordinated utility works and single-pass excavation through dense commercial frontage.",
     },
@@ -824,7 +824,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "132 kV Substation Civil Works — Case Study",
+      title: "132 kV Substation Civil Works",
       description:
         "Substation civil and structural works — equipment foundations to electrical tolerance, control building, cable trenching and containment structures.",
     },
@@ -895,7 +895,7 @@ export const projects: Project[] = [
     ],
     isPlaceholder: true,
     seo: {
-      title: "Logistics Park Development — Case Study",
+      title: "Logistics Park Development",
       description:
         "A planned logistics park with warehousing, heavy-duty container yard and customs facilities, currently in design coordination ahead of construction.",
     },

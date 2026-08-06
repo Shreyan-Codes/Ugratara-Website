@@ -7,7 +7,8 @@ import { Icon } from "@/components/ui/Icon";
 import { JsonLd, SectionHeading } from "@/components/ui/Primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { sectors } from "@/content/sectors";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -15,16 +16,36 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Sectors",
+  title: "Construction Sectors in Nepal",
   description:
-    "Sectors served by Ugratara Infrastructure — commercial, residential, transportation, energy, industrial, government and public infrastructure, water and environmental infrastructure, and urban development.",
+    "Sectors served across Nepal — commercial, residential, transport, energy, industrial, public infrastructure, water and environmental, and urban development.",
   path: "/sectors",
+  keywords: keywordClusters.sectors,
 });
 
 export default function SectorsPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: "/sectors",
+            type: "CollectionPage",
+            name: "Construction Sectors in Nepal",
+            description:
+              "The eight markets Ugratara Infrastructure builds for across Nepal, and the constraints specific to each.",
+          }),
+          itemListSchema({
+            name: "Sectors served",
+            items: sectors.map((sector) => ({
+              name: sector.title,
+              href: `/sectors/${sector.slug}`,
+              description: sector.short,
+            })),
+          }),
+        ]}
+      />
 
       <PageHero
         eyebrow="Sectors"

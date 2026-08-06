@@ -13,7 +13,8 @@ import {
 } from "@/content/projects";
 import { sectors } from "@/content/sectors";
 import { services } from "@/content/services";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { keywordClusters } from "@/content/seo";
+import { breadcrumbSchema, itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -21,11 +22,11 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Projects",
+  title: "Construction & Infrastructure Projects in Nepal",
   description:
-    "Project portfolio — buildings, roads, bridges, hydropower, industrial and water infrastructure delivered by Ugratara Infrastructure across Nepal. Filter by sector, status, service, year, location and scale.",
+    "Completed and ongoing construction projects in Nepal — buildings, roads, bridges, hydropower, industrial and water infrastructure, filterable by sector.",
   path: "/projects",
-  keywords: ["construction projects Nepal", "infrastructure projects Nepal", "case studies"],
+  keywords: keywordClusters.projects,
 });
 
 /** Slim payload — the explorer never needs full case-study text. */
@@ -62,9 +63,37 @@ const filters = {
 };
 
 export default function ProjectsPage() {
+  // Sample records are excluded for the same reason they are kept out of the
+  // XML sitemap: an ItemList of invented projects is a claim, not a listing.
+  const verifiedProjects = projects.filter((project) => !project.isPlaceholder);
+
+  const schemas: object[] = [
+    breadcrumbSchema(breadcrumbs),
+    webPageSchema({
+      path: "/projects",
+      type: "CollectionPage",
+      name: "Construction & Infrastructure Projects in Nepal",
+      description:
+        "Completed and ongoing construction projects delivered by Ugratara Infrastructure across Nepal.",
+    }),
+  ];
+
+  if (verifiedProjects.length > 0) {
+    schemas.push(
+      itemListSchema({
+        name: "Construction and infrastructure projects in Nepal",
+        items: verifiedProjects.map((project) => ({
+          name: project.title,
+          href: `/projects/${project.slug}`,
+          description: project.summary,
+        })),
+      }),
+    );
+  }
+
   return (
     <>
-      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      <JsonLd data={schemas} />
 
       <PageHero
         eyebrow="Portfolio"

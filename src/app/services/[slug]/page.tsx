@@ -12,7 +12,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { services, getService } from "@/content/services";
 import { sectorsBySlug } from "@/content/sectors";
 import { getProjectsByService } from "@/content/projects";
-import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, pageMetadata, serviceSchema, webPageSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -57,10 +57,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <JsonLd
         data={[
           breadcrumbSchema(breadcrumbs),
+          webPageSchema({
+            path: `/services/${service.slug}`,
+            name: service.seo.title,
+            description: service.seo.description,
+          }),
           serviceSchema({
             name: service.title,
             description: service.seo.description,
             path: `/services/${service.slug}`,
+            // The capability list is the specific work a buyer searches for
+            // ("cofferdam", "post-tensioned slab") — marking it up makes the
+            // page answerable at that level, not just at service level.
+            offers: service.capabilities,
           }),
         ]}
       />

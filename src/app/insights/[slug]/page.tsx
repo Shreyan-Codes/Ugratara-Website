@@ -18,7 +18,7 @@ import {
   getRelatedInsights,
   insights,
 } from "@/content/insights";
-import { articleSchema, breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 type InsightPageProps = {
@@ -60,12 +60,27 @@ export default async function InsightPage({ params }: InsightPageProps) {
 
   if (!insight.isPlaceholder) {
     schemas.push(
+      webPageSchema({
+        path: "/insights/" + insight.slug,
+        name: insight.seo.title,
+        description: insight.seo.description,
+        datePublished: insight.date,
+        dateModified: insight.date,
+      }),
       articleSchema({
         headline: insight.title,
         description: insight.seo.description,
         path: "/insights/" + insight.slug,
         datePublished: insight.date,
         author: insight.author,
+        section: insight.category,
+        wordCount: insight.body.reduce(
+          (total, block) =>
+            total +
+            block.paragraphs.join(" ").split(/\s+/).filter(Boolean).length +
+            (block.list?.join(" ").split(/\s+/).filter(Boolean).length ?? 0),
+          0,
+        ),
       }),
     );
   }
