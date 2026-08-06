@@ -15,7 +15,12 @@ export const site = {
   tagline: "Engineering Progress. Building the Future.",
   description:
     "Ugratara Infrastructure delivers durable, efficient and responsible construction solutions through engineering excellence, disciplined project management and uncompromising safety standards.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ugratarainfrastructure.com",
+  // The registered domain is ugratarainfrastructure.com.np (a ".com.np" country
+  // TLD) — NOT ".com", which is unregistered and does not resolve. Every
+  // canonical tag, sitemap URL and JSON-LD @id is built from this value, so a
+  // wrong fallback here silently generates URLs Google cannot verify against
+  // the crawled host, even when the site itself deploys and renders correctly.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ugratarainfrastructure.com.np",
   locale: "en_NP",
   // [PLACEHOLDER] Replace with the registered company details.
   registration: "Company Registration No. — to be confirmed",
